@@ -1,7 +1,7 @@
 
 package laundryserviceprocessing;
 
-public class laundryOrder {
+public abstract class laundryOrder {
  
 // Private attributes
     private String transactionID;
@@ -83,12 +83,18 @@ public class laundryOrder {
     } else if (validStatus.equalsIgnoreCase("Completed")) {
         this.status = "Completed";
 
-    } else {
+    } else { 
         throw new IllegalArgumentException(
             "Invalid status. Use Pending or Completed."
         );
 }
+    }
+    
+        // Abstract method
+    public abstract String getServiceDescription();
 }
-}
+
+
+
 
 
